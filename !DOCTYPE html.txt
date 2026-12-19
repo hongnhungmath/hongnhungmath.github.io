@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Sư Phạm Toán | Hà Thị Hồng Nhung</title>
+  <!-- Font tiếng Việt chuẩn: Patrick Hand (viết tay) & Be Vietnam Pro (dễ đọc) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-paper: #FDFBF7;
+      --grid-line: rgba(232, 195, 205, 0.45);
+      --pink-soft: #F7E1E6;
+      --pink-accent: #D68A9A;
+      --pink-deep: #B56576;
+      --blue-pastel: #E3ECF5;
+      --yellow-note: #FFF6D6;
+      --text-main: #4A3F42;
+      --text-muted: #7A6B70;
+      --shadow-soft: 0 8px 20px rgba(181, 101, 118, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text-main);
+      background-color: #F4ECEF;
+      background-image: radial-gradient(#E3C7CF 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 40px 20px;
+      line-height: 1.65;
+    }
+
+    /* Khung cuốn sổ tay chính */
+    .notebook-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+    }
+
+    .notebook {
+      width: 100%;
+      background-color: var(--bg-paper);
+      background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: 12px 24px 24px 12px;
+      padding: 48px 48px 60px 68px;
+      box-shadow: 
+        0 18px 40px rgba(74, 63, 66, 0.12),
+        -8px 0 0 #EED6DC inset;
+      position: relative;
+      border: 1px solid #EADCE0;
+    }
+
+    /* Gáy sổ tay bên trái */
+    .notebook-rings {
+      position: absolute;
+      left: 18px;
+      top: 40px;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .ring {
+      width: 24px;
+      height: 14px;
+      background: #FDFBF7;
+      border: 3px solid #D68A9A;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Tab đánh dấu trang bên lề phải */
+    .side-tabs {
+      position: sticky;
+      top: 60px;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-left: -4px;
+      z-index: 10;
+    }
+
+    .tab {
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem;
+      padding: 12px 14px 12px 16px;
+      border-radius: 0 12px 12px 0;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.2s;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .tab:hover {
+      transform: translateX(6px);
+    }
+
+    .tab-1 { background: #F7D6DF; }
+    .tab-2 { background: #DCE8F5; }
+    .tab-3 { background: #FFF2C6; }
+    .tab-4 { background: #E4F2E1; }
+
+    /* Tiêu đề & chữ viết tay */
+    h1, h2, h3 {
+      font-family: 'Patrick Hand', cursive;
+      letter-spacing: 0.3px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px dashed #E6CBD2;
+    }
+
+    /* Ảnh chân dung dán Washi Tape */
+    .photo-frame {
+      position: relative;
+      background: #fff;
+      padding: 10px 10px 28px 10px;
+      box-shadow: var(--shadow-soft);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+      width: 190px;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 80px;
+      height: 24px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(244, 194, 206, 0.85),
+        rgba(244, 194, 206, 0.85) 6px,
+        rgba(255, 255, 255, 0.85) 6px,
+        rgba(255, 255, 255, 0.85) 12px
+      );
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 200px;
+      background: var(--pink-soft);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-deep);
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-info h1 {
+      font-size: 2.6rem;
+      color: var(--pink-deep);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-info p {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    /* Các mục nội dung */
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      color: var(--pink-deep);
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 8px;
+      background: rgba(244, 194, 206, 0.5);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    /* Lưới thẻ giấy nhớ (Sticky Notes) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .note-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #F0DFE4;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .note-card.pink { background: #FFF5F7; }
+    .note-card.blue { background: #F2F7FC; }
+    .note-card.yellow { background: #FFFBEB; }
+
+    /* Hiệu ứng nghiêng + nhấc lên khi di chuột */
+    .note-card:hover {
+      transform: translateY(-6px) rotate(-1.5deg);
+      box-shadow: 0 14px 26px rgba(181, 101, 118, 0.18);
+    }
+
+    .note-card:nth-child(even):hover {
+      transform: translateY(-6px) rotate(1.5deg);
+    }
+
+    .note-card h3 {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .note-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .note-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    /* Tag công cụ */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #fff;
+      border: 1.5px solid #EED6DC;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--pink-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Nút liên hệ */
+    .btn {
+      display: inline-block;
+      background: var(--pink-deep);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      background: #9E4F61;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    /* Tối ưu cho điện thoại */
+    @media (max-width: 720px) {
+      body { padding: 16px 10px; }
+      .notebook { padding: 32px 22px 40px 44px; border-radius: 12px; }
+      .side-tabs { display: none; }
+      .hero { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notebook-wrapper">
+    <main class="notebook">
+      <!-- Gáy lò xo bên trái -->
+      <div class="notebook-rings" aria-hidden="true">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      </div>
+
+      <!-- 1. GIỚI THIỆU -->
+      <section id="gioi-thieu" class="hero">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <!-- Thay link ảnh chân dung của bạn vào đây: <img src="anh-chan-dung.jpg" alt="Hà Nhung"> -->
+            Ảnh chân dung của bạn
+          </div>
+          <div class="photo-caption">Hà Nhung • Toán học ✨</div>
+        </div>
+
+        <div class="hero-info">
+          <span class="badge">Sinh viên năm 4 • Sư phạm Toán (QH-2023-S)</span>
+          <h1>Hà Thị Hồng Nhung</h1>
+          <p>
+            ĐH Giáo dục – ĐHQGHN (liên kết ĐH KHTN) | Gia sư Toán 1-1 THCS & THPT.<br>
+            Đam mê biến những tiết học Toán trở nên trực quan, logic và gần gũi thông qua công nghệ số, học liệu tự thiết kế và phương pháp dạy học tích cực.
+          </p>
+          <a href="#minh-chung" class="btn">Xem học liệu & giáo án →</a>
+        </div>
+      </section>
+
+      <!-- 2. CHUYÊN MÔN & GIÁO ÁN -->
+      <section id="minh-chung">
+        <h2 class="section-title">01. Giáo án & Học liệu tiêu biểu</h2>
+        <div class="cards-grid">
+          <a href="#" target="_blank" class="note-card pink">
+            <h3>Tích vô hướng hai vectơ (Toán 10)</h3>
+            <p>Kế hoạch bài dạy, slide và phiếu học tập thiết kế trong đợt thực tập tại THPT Khoa học Giáo dục (lớp 10A2).</p>
+            <span class="note-link">Mở trên Google Drive ↗</span>
+          </a>
+
+          <a href="#" target="_blank" class="note-card blue">
+            <h3>Cấp số cộng & Flipped Classroom</h3>
+            <p>Giáo án lớp học đảo ngược môn Toán 11 kết hợp câu hỏi trắc nghiệm tương tác và phiếu exit ticket.</p>
+            <span class="note-link">Mở trên Google Drive ↗</span>
+          </a>
+
+          <a href="#" target="_blank" class="note-card yellow">
+            <h3>Nghiên cứu & Tiểu luận Toán</h3>
+            <p>Đề tài về Google Gemini & mô hình hóa toán học; tiểu luận Phương trình vô tỉ và Hình học phẳng.</p>
+            <span class="note-link">Xem tài liệu PDF ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. CÔNG NGHỆ SỐ -->
+      <section id="cong-nghe">
+        <h2 class="section-title">02. Hệ sinh thái công cụ dạy học</h2>
+        <div class="tag-list">
+          <span class="tag">LaTeX & Overleaf</span>
+          <span class="tag">GeoGebra Classic / Geometry</span>
+          <span class="tag">Canva Education</span>
+          <span class="tag">Quizizz & Wayground</span>
+          <span class="tag">Edpuzzle & ClassPoint</span>
+          <span class="tag">Mentimeter & Padlet</span>
+          <span class="tag">Google Classroom & Drive</span>
+          <span class="tag">Google AI Studio</span>
+        </div>
+      </section>
+
+      <!-- 4. KINH NGHIỆM -->
+      <section id="kinh-nghiem">
+        <h2 class="section-title">03. Kinh nghiệm thực tế</h2>
+        <div class="cards-grid">
+          <div class="note-card blue">
+            <h3>Thực tập & Kiến tập sư phạm</h3>
+            <p>Trưởng nhóm giáo sinh tại <strong>THPT Khoa học Giáo dục</strong> (dạy lớp 10A2, lập ma trận đề); kiến tập Toán tại <strong>THCS Thanh Xuân</strong>.</p>
+          </div>
+          <div class="note-card pink">
+            <h3>Gia sư Toán 1-1 & STEAM</h3>
+            <p>Kèm riêng học sinh THCS/THPT lấy lại gốc & nâng cao tư duy. Hỗ trợ hoạt động STEAM tại <strong>Hà Nội Westminster School</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Cảm ơn bạn đã lật mở cuốn sổ tay này 🌸 • Liên hệ: email-cua-ban@gmail.com
+      </footer>
+    </main>
+
+    <!-- Tab phân mục thò ra bên phải -->
+    <nav class="side-tabs" aria-label="Điều hướng nhanh">
+      <a href="#gioi-thieu" class="tab tab-1">Giới thiệu</a>
+      <a href="#minh-chung" class="tab tab-2">Giáo án</a>
+      <a href="#cong-nghe" class="tab tab-3">Công cụ</a>
+      <a href="#kinh-nghiem" class="tab tab-4">Kinh nghiệm</a>
+    </nav>
+  </div>
+
+</body>
+</html>
